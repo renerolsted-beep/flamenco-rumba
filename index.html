@@ -1,0 +1,1757 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Rumba Guitar" />
+  <meta name="theme-color" content="#FAF7F2" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#161412" media="(prefers-color-scheme: dark)" />
+  <title>Flamenco Rumba Øveside</title>
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --surface: #FFFFFF;
+      --surface-alt: #F3EFE7;
+      --border: #E8E0D4;
+      --text: #2A2622;
+      --muted: #6E665D;
+      --primary: #2D6A5A;
+      --primary-soft: #E5F0EC;
+      --accent: #B8763E;
+      --accent-soft: #F7ECE1;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #161412;
+        --surface: #201D1A;
+        --surface-alt: #292521;
+        --border: #38322C;
+        --text: #EDE8E1;
+        --muted: #A89F94;
+        --primary: #56A892;
+        --primary-soft: #1D332D;
+        --accent: #D99256;
+        --accent-soft: #362619;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #161412;
+      --surface: #201D1A;
+      --surface-alt: #292521;
+      --border: #38322C;
+      --text: #EDE8E1;
+      --muted: #A89F94;
+      --primary: #56A892;
+      --primary-soft: #1D332D;
+      --accent: #D99256;
+      --accent-soft: #362619;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    a:hover {
+      color: var(--accent);
+    }
+
+    /* Sticky Top Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.65rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      overflow-x: auto;
+      max-width: 100%;
+      padding-bottom: 2px;
+    }
+
+    .nav-links a {
+      font-size: 0.875rem;
+      color: var(--muted);
+      text-decoration: none;
+      white-space: nowrap;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .progress-pill {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+      background-color: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.3rem 0.65rem;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      font-family: var(--font-sans);
+    }
+
+    .btn-ghost:hover {
+      background-color: var(--surface-alt);
+    }
+
+    /* Layout Container */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    /* Hero / Header */
+    .hero {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.75rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      font-weight: 700;
+      margin: 0 0 0.4rem 0;
+    }
+
+    h1 {
+      font-size: clamp(1.65rem, 3vw, 2.25rem);
+      line-height: 1.2;
+      margin: 0 0 0.75rem 0;
+      letter-spacing: -0.02em;
+    }
+
+    .lead {
+      max-width: 72ch;
+      color: var(--muted);
+      margin: 0 0 1.25rem 0;
+      font-size: 1.02rem;
+    }
+
+    .hero-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+    }
+
+    .stat-box {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.85rem 1rem;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    .stat-value {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    section {
+      margin-bottom: 3rem;
+      scroll-margin-top: 4.5rem;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      margin: 0 0 0.4rem 0;
+      letter-spacing: -0.01em;
+    }
+
+    .section-intro {
+      max-width: 72ch;
+      color: var(--muted);
+      margin: 0 0 1.25rem 0;
+      font-size: 0.95rem;
+    }
+
+    /* Card base */
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.25rem;
+    }
+
+    /* Interactive Rhythm Trainer */
+    .trainer-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .trainer-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #FFFFFF;
+      border: 1px solid var(--accent);
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      font-family: var(--font-sans);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+    }
+
+    .bpm-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .bpm-btn {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      padding: 0.38rem 0.6rem;
+      border: 1px solid var(--border);
+      background-color: var(--surface-alt);
+      color: var(--text);
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .bpm-btn.active {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .sound-select {
+      padding: 0.38rem 0.6rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background-color: var(--surface);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-family: var(--font-sans);
+    }
+
+    .rhythm-grid {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(105px, 1fr));
+      gap: 0.5rem;
+      overflow-x: auto;
+      padding-bottom: 0.35rem;
+    }
+
+    .beat-step {
+      border: 1px solid var(--border);
+      background-color: var(--surface-alt);
+      border-radius: 6px;
+      padding: 0.75rem 0.6rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 126px;
+      transition: border-color 0.08s ease, background-color 0.08s ease;
+    }
+
+    .beat-step.is-active {
+      border: 2px solid var(--accent);
+      background-color: var(--accent-soft);
+    }
+
+    .beat-count {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.35rem;
+    }
+
+    .beat-arrow {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+
+    .beat-step.is-active .beat-arrow {
+      color: var(--accent);
+    }
+
+    .beat-da {
+      font-weight: 700;
+      font-size: 0.88rem;
+      line-height: 1.25;
+      margin-bottom: 0.25rem;
+    }
+
+    .beat-es {
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .rhythm-notes {
+      margin-top: 1rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .note-item {
+      padding: 0.65rem 0.85rem;
+      background-color: var(--surface-alt);
+      border-radius: 4px;
+      border-left: 3px solid var(--primary);
+    }
+
+    .note-item strong {
+      color: var(--text);
+    }
+
+    /* Chords Section */
+    .chord-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .tab-btn {
+      padding: 0.45rem 0.9rem;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--text);
+      border-radius: 4px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .chord-panel {
+      display: none;
+    }
+
+    .chord-panel.active {
+      display: block;
+    }
+
+    .chord-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .chord-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .chord-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin: 0;
+    }
+
+    .chord-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin: 0.15rem 0 0.65rem 0;
+    }
+
+    .chord-svg {
+      width: 140px;
+      height: 160px;
+      margin: 0 auto;
+      display: block;
+    }
+
+    .chord-tip {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin: 0.5rem 0 0 0;
+      line-height: 1.35;
+    }
+
+    /* Video Lessons Roadmap */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .filter-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .filter-btn {
+      padding: 0.38rem 0.75rem;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--text);
+      border-radius: 4px;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .level-block {
+      margin-bottom: 2rem;
+    }
+
+    .level-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.45rem;
+      margin-bottom: 1rem;
+    }
+
+    .level-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .level-goal {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .lesson-list {
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    .lesson-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.15rem 1.25rem;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 1rem;
+      align-items: start;
+    }
+
+    .lesson-card.start-here {
+      border: 2px solid var(--accent);
+    }
+
+    .lesson-card.is-done {
+      opacity: 0.72;
+      background-color: var(--surface-alt);
+    }
+
+    .lesson-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .badge {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 3px;
+      font-weight: 600;
+    }
+
+    .badge-step {
+      background-color: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .badge-start {
+      background-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .badge-time {
+      background-color: var(--surface-alt);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .lesson-title-da {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 0 0 0.2rem 0;
+    }
+
+    .lesson-title-es {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin: 0 0 0.65rem 0;
+      font-style: italic;
+    }
+
+    .lesson-desc {
+      font-size: 0.92rem;
+      margin: 0 0 0.75rem 0;
+      max-width: 70ch;
+    }
+
+    .lesson-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.25rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .lesson-specs strong {
+      color: var(--text);
+    }
+
+    .lesson-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.6rem;
+      min-width: 155px;
+    }
+
+    .yt-link {
+      display: inline-block;
+      text-align: center;
+      width: 100%;
+      padding: 0.48rem 0.8rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      background-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .yt-link:hover {
+      color: #FFFFFF;
+      opacity: 0.9;
+    }
+
+    .lesson-card.start-here .yt-link {
+      background-color: var(--accent);
+    }
+
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.84rem;
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .check-label input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background-color: var(--surface);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      padding: 0.7rem 0.9rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background-color: var(--surface-alt);
+      font-weight: 600;
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    /* Practice Routine + Timer */
+    .routine-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 1rem;
+      align-items: start;
+    }
+
+    .timer-box {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.25rem;
+      text-align: center;
+    }
+
+    .timer-display {
+      font-family: var(--font-mono);
+      font-size: 2.4rem;
+      font-weight: 700;
+      margin: 0.4rem 0 0.8rem 0;
+      letter-spacing: 0.03em;
+    }
+
+    .timer-presets {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .timer-actions {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .footnote {
+      margin-top: 1rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 720px) {
+      .lesson-card {
+        grid-template-columns: 1fr;
+      }
+      .lesson-actions {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        border-top: 1px solid var(--border);
+        padding-top: 0.75rem;
+      }
+      .yt-link {
+        width: auto;
+      }
+      .routine-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand">Flamenco Rumba · Øveside</a>
+      <nav class="nav-links" aria-label="Sektioner">
+        <a href="#rytme">1. Højre hånd</a>
+        <a href="#akkorder">2. Akkorder</a>
+        <a href="#lektioner">3. Videoguide (Niveau 1–4)</a>
+        <a href="#shorts">4. Korte eksempler</a>
+        <a href="#rutine">5. Daglig rutine</a>
+        <a href="#ordliste">6. Ordliste</a>
+      </nav>
+      <div class="topbar-controls">
+        <span class="progress-pill" id="progressPill">0 / 10 gennemført</span>
+        <button type="button" class="btn-ghost" id="themeToggle" aria-label="Skift farvetema">Mørk / Lys</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="top">
+    <div class="hero">
+      <p class="eyebrow">Spansk guitar · José de la Plaza (@vivedetumusica-jdp)</p>
+      <h1>Komplet øveside til Flamenco Rumba</h1>
+      <p class="lead">
+        Trinvis øveplan bygget op omkring din valgte startlektion og kanalens begynder- og rumbavideoer.
+        Du starter med selve højrehåndsmotoren og fire åbne akkorder uden barré, og bygger derefter tempo,
+        klassiske rumba-akkorder, sangkoordination og hele medleys på.
+      </p>
+      <div class="hero-meta">
+        <div class="stat-box">
+          <span class="stat-label">Startpunkt</span>
+          <span class="stat-value">Lektion 1.1 (6:33)</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Kernelektioner</span>
+          <span class="stat-value">10 videoer · 4 niveauer</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Tempo-progression</span>
+          <span class="stat-value">60 → 80 → 95 → 105 BPM</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Grundakkorder</span>
+          <span class="stat-value">Em–D–C–B7 / Am–G–F–E</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1. HØJRE HÅND & INTERAKTIV RYTMETRÆNER -->
+    <section id="rytme">
+      <h2>1. Højrehåndens grundrytme (Rumba-motoren)</h2>
+      <p class="section-intro">
+        I startlektionen underviser José de la Plaza i ét fast rumba-mønster, der undgår svære vifte-rasgueados i starten.
+        Runden fylder én 4/4-takt (8 lige ottendedele). Tryk <strong>Start rytmetræner</strong> og øv bevægelserne på dæmpede strenge ved 60 BPM, før du sætter akkorder på.
+      </p>
+
+      <div class="card">
+        <div class="trainer-header">
+          <div class="trainer-controls">
+            <button type="button" class="btn-primary" id="playRhythmBtn">Start rytmetræner</button>
+            <select id="soundMode" class="sound-select" aria-label="Lydtype">
+              <option value="rumba">Rumba-lyd (strøg, slap &amp; træ)</option>
+              <option value="click">Ren metronom-klik</option>
+            </select>
+          </div>
+          <div class="trainer-controls">
+            <span class="mono" style="font-size:0.82rem;color:var(--muted);">BPM:</span>
+            <div class="bpm-presets" id="bpmPresets">
+              <button type="button" class="bpm-btn active" data-bpm="60">60 (Indlæring)</button>
+              <button type="button" class="bpm-btn" data-bpm="80">80 (Rolig)</button>
+              <button type="button" class="bpm-btn" data-bpm="85">85</button>
+              <button type="button" class="bpm-btn" data-bpm="95">95 (Mellem)</button>
+              <button type="button" class="bpm-btn" data-bpm="105">105 (Live)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="rhythm-grid" id="rhythmGrid">
+          <div class="beat-step" data-step="0">
+            <div class="beat-count"><span>Slag 1</span><span class="beat-arrow">↑</span></div>
+            <div>
+              <div class="beat-da">1. Pege op</div>
+              <div class="beat-es">Subo índice</div>
+            </div>
+          </div>
+          <div class="beat-step" data-step="1">
+            <div class="beat-count"><span>1 - og</span><span class="beat-arrow">×</span></div>
+            <div>
+              <div class="beat-da">2. Dæmp / slap</div>
+              <div class="beat-es">Chasquido</div>
+            </div>
+          </div>
+          <div class="beat-step" data-step="2">
+            <div class="beat-count"><span>Slag 2</span><span class="beat-arrow">↓</span></div>
+            <div>
+              <div class="beat-da">3. Tommel ned</div>
+              <div class="beat-es">Bajo pulgar</div>
+            </div>
+          </div>
+          <div class="beat-step" data-step="3">
+            <div class="beat-count"><span>2 - og</span><span class="beat-arrow">↑</span></div>
+            <div>
+              <div class="beat-da">4. Pege op</div>
+              <div class="beat-es">Subo índice</div>
+            </div>
+          </div>
+          <div class="beat-step" data-step="4">
+            <div class="beat-count"><span>Slag 3</span><span class="beat-arrow">×</span></div>
+            <div>
+              <div class="beat-da">5. Dæmp / slap</div>
+              <div class="beat-es">Chasquido</div>
+            </div>
+          </div>
+          <div class="beat-step" data-step="5">
+            <div class="beat-count"><span>3 - og</span><span class="beat-arrow">↑</span></div>
+            <div>
+              <div class="beat-da">6. Tommel op</div>
+              <div class="beat-es">Subo pulgar</div>
+            </div>
+          </div>
+          <div class="beat-step" data-step="6">
+            <div class="beat-count"><span>Slag 4</span><span class="beat-arrow">·</span></div>
+            <div>
+              <div class="beat-da">7. Kort pause</div>
+              <div class="beat-es">Silencio (luft)</div>
+            </div>
+          </div>
+          <div class="beat-step" data-step="7">
+            <div class="beat-count"><span>4 - og</span><span class="beat-arrow">■</span></div>
+            <div>
+              <div class="beat-da">8. Slag i træet</div>
+              <div class="beat-es">Golpe (madera)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rhythm-notes">
+          <div class="note-item">
+            <strong>Chasquido (trin 2 og 5):</strong> Lad pegefingeren eller håndfladen lande på strengene i en lukket bevægelse, så strengene stopper med et kort, tørt klik.
+          </div>
+          <div class="note-item">
+            <strong>Golpe i træet (trin 8):</strong> Tap med ring- og langfingerens bløde del eller negl på dækket (slagpladen) lige under de lyse strenge. Herfra ligger pegefingeren klar til at trække op på næste 1-slag.
+          </div>
+          <div class="note-item">
+            <strong>Akkordskift:</strong> Skift akkord i venstre hånd lige efter <em>Golpe</em>, så den nye akkord klinger rent på trin 1 (<em>Pege op</em>) eller ved første tyngdepunkt.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. VENSTRE HÅNDS AKKORDER -->
+    <section id="akkorder">
+      <h2>2. Venstre hånd: To måder at spille den andalusiske rumba-kadence</h2>
+      <p class="section-intro">
+        Næsten alle sangene på kanalen bygger på den andalusiske 4-akkorders kadence. På Niveau 1 bruger du åbne
+        <strong>Em-greb med capo (cejilla)</strong> for at slippe for F-barréakkorden. På Niveau 2–3 lærer du også den klassiske <strong>Am-kadence</strong>.
+      </p>
+
+      <div class="chord-tabs">
+        <button type="button" class="tab-btn active" data-chordtab="set-em">Niveau 1: Uden barré (Em – D – C – B7)</button>
+        <button type="button" class="tab-btn" data-chordtab="set-am">Niveau 2–3: Klassisk rumba (Am – G – F – E)</button>
+      </div>
+
+      <!-- Sæt A: Em - D - C - B7 -->
+      <div class="chord-panel active" id="set-em">
+        <p style="font-size:0.88rem;color:var(--muted);margin:0 0 0.9rem 0;">
+          <strong>Capo-tip fra video 1.1 og 1.2:</strong> Sætter du capo på <strong>4. bånd</strong>, passer tonearten til bl.a. <em>Me quedo contigo</em> og <em>Sarandonga</em>. Sætter du capo på <strong>5. bånd</strong>, klinger disse fire greb identisk med Am – G – F – E.
+        </p>
+        <div class="chord-grid" id="chordGridEm"></div>
+      </div>
+
+      <!-- Sæt B: Am - G - F (let) - E -->
+      <div class="chord-panel" id="set-am">
+        <p style="font-size:0.88rem;color:var(--muted);margin:0 0 0.9rem 0;">
+          <strong>Begynder-F uden krampe (fra video 2.3):</strong> Du behøver ikke presse en stiv 6-strenget barré ned i starten. Brug det åbne spanske <strong>Fmaj7-greb</strong> (åben 1. streng giver klassisk flamenco-klang) indtil fuld F-barré sidder naturligt.
+        </p>
+        <div class="chord-grid" id="chordGridAm"></div>
+      </div>
+    </section>
+
+    <!-- 3. VIDEOGUIDE FORDELT EFTER SVÆRHEDSGRAD -->
+    <section id="lektioner">
+      <h2>3. Videoguide sorteret fra lettest til sværest</h2>
+      <p class="section-intro">
+        Alle relevante undervisningsvideoer fra din startvideo og de to søgninger (<em>principiantes</em> og <em>rumba fácil</em>)
+        er gennemgået og fordelt i fire trin. Sæt kryds ved hver lektion, når du kan spille med uden at miste rytmen.
+      </p>
+
+      <div class="filter-bar">
+        <div class="filter-buttons" id="levelFilters">
+          <button type="button" class="filter-btn active" data-filter="all">Alle niveauer (10)</button>
+          <button type="button" class="filter-btn" data-filter="1">Niveau 1: Grundrytme (2)</button>
+          <button type="button" class="filter-btn" data-filter="2">Niveau 2: Første sange (3)</button>
+          <button type="button" class="filter-btn" data-filter="3">Niveau 3: Takt &amp; sang (2)</button>
+          <button type="button" class="filter-btn" data-filter="4">Niveau 4: Medleys (3)</button>
+        </div>
+        <button type="button" class="btn-ghost" id="resetProgressBtn">Nulstil afkrydsning</button>
+      </div>
+
+      <!-- NIVEAU 1 -->
+      <div class="level-block" data-level="1">
+        <div class="level-header">
+          <h3 class="level-title">Niveau 1 · Helt fra bunden: Højre hånd og åbne akkorder</h3>
+          <span class="level-goal">Mål: Spil grundrytmen stabilt ved 60–80 BPM på åbne greb med capo</span>
+        </div>
+        <div class="lesson-list">
+          <article class="lesson-card start-here" data-id="BD0aqkFgJOA">
+            <div>
+              <div class="lesson-badges">
+                <span class="badge badge-start">START HER · Lektion 1.1</span>
+                <span class="badge badge-time">6:33</span>
+              </div>
+              <h4 class="lesson-title-da">Lær flamenco-rumba på under 5 minutter — grundtricket</h4>
+              <p class="lesson-title-es">Aprende la RUMBA FLAMENCA en menos de 5 minutos, EL TRUCO</p>
+              <p class="lesson-desc">
+                Din valgte startlektion. José bryder højre hånd ned i de 7 bevægelser (pege op, chasquido, tommel ned, pege op, chasquido, tommel op, slag i dækket) og sætter dem på en åben 4-akkorders runde uden barréakkorder. Til sidst viser han brugen af capo på <em>Bailarás con alegría</em>.
+              </p>
+              <div class="lesson-specs">
+                <span><strong>Teknik:</strong> Forenklet rumba-rasgueo + golpe i dækket</span>
+                <span><strong>Akkorder:</strong> Em – D – C – B7 (+ capo)</span>
+              </div>
+            </div>
+            <div class="lesson-actions">
+              <a class="yt-link" href="https://www.youtube.com/watch?v=BD0aqkFgJOA" target="_blank" rel="noopener">Åbn på YouTube ↗</a>
+              <label class="check-label"><input type="checkbox" data-check="BD0aqkFgJOA" /> Gennemført</label>
+            </div>
+          </article>
+
+          <article class="lesson-card" data-id="SlmRQ0fiZjc">
+            <div>
+              <div class="lesson-badges">
+                <span class="badge badge-step">Lektion 1.2</span>
+                <span class="badge badge-time">14:02</span>
+              </div>
+              <h4 class="lesson-title-da">Det letteste rumba-slag i dybden (langsom og hurtig rumba)</h4>
+              <p class="lesson-title-es">Sin este rasgue no hay rumbeo, el rasgueo más fácil para rumbas</p>
+              <p class="lesson-desc">
+                Uddyber præcis samme højrehåndsmønster som i startlektionen, så du får flere gentagelser i langsomt tempo. Viser hvordan du med capo på 4. bånd og Em-greb kan spille både en langsom rumba (<em>Me quedo contigo</em>) og en hurtig rumba (<em>Sarandonga</em>).
+              </p>
+              <div class="lesson-specs">
+                <span><strong>Teknik:</strong> Samme grundslag i to tempi</span>
+                <span><strong>Opsætning:</strong> Capo 4. bånd · Em-form</span>
+              </div>
+            </div>
+            <div class="lesson-actions">
+              <a class="yt-link" href="https://www.youtube.com/watch?v=SlmRQ0fiZjc" target="_blank" rel="noopener">Åbn på YouTube ↗</a>
+              <label class="check-label"><input type="checkbox" data-check="SlmRQ0fiZjc" /> Gennemført</label>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- NIVEAU 2 -->
+      <div class="level-block" data-level="2">
+        <div class="level-header">
+          <h3 class="level-title">Niveau 2 · Din første hele sang og overgang til Am – G – F – E</h3>
+          <span class="level-goal">Mål: Spil en komplet sang igennem og lær den klassiske Am-kadence + stop</span>
+        </div>
+        <div class="lesson-list">
+          <article class="lesson-card" data-id="DjNTGaR7qVw">
+            <div>
+              <div class="lesson-badges">
+                <span class="badge badge-step">Lektion 2.1</span>
+                <span class="badge badge-time">10:31</span>
+              </div>
+              <h4 class="lesson-title-da">Din første komplette sang: Bailarás con alegría (Los Chichos)</h4>
+              <p class="lesson-title-es">Como tocar y cantar BAILARÁS CON ALEGRÍA de Los Chichos</p>
+              <p class="lesson-desc">
+                Bygger direkte videre på sangen fra startlektionen. Her får du hele strukturen (vers, omkvæd og skift), så du går fra en løs akkordøvelse til et helt nummer fra start til slut.
+              </p>
+              <div class="lesson-specs">
+                <span><strong>Fokus:</strong> Komplet sangstruktur og akkordskift i takt</span>
+                <span><strong>Repertoire:</strong> Los Chichos</span>
+              </div>
+            </div>
+            <div class="lesson-actions">
+              <a class="yt-link" href="https://www.youtube.com/watch?v=DjNTGaR7qVw" target="_blank" rel="noopener">Åbn på YouTube ↗</a>
+              <label class="check-label"><input type="checkbox" data-check="DjNTGaR7qVw" /> Gennemført</label>
+            </div>
+          </article>
+
+          <article class="lesson-card" data-id="ne-Qop8pt2M">
+            <div>
+              <div class="lesson-badges">
+                <span class="badge badge-step">Lektion 2.2</span>
+                <span class="badge badge-time">11:22</span>
+              </div>
+              <h4 class="lesson-title-da">De 5 letteste rumbasange at starte med</h4>
+              <p class="lesson-title-es">Las 5 RUMBAS MÁS FÁCILES Y EFECTIVAS para triunfar en tu primer bolo</p>
+              <p class="lesson-desc">
+                Gennemgang af fem kendte og teknisk tilgængelige rumbasange, der bruger den samme grundrytme og få akkorder. Vælg 1–2 numre herfra som dine faste øvesange ved siden af <em>Bailarás con alegría</em>.
+              </p>
+              <div class="lesson-specs">
+                <span><strong>Fokus:</strong> Udvalg af lette begyndersange</span>
+                <span><strong>Kilde:</strong> Fundet i både <em>principiantes</em> og <em>rumba fácil</em></span>
+              </div>
+            </div>
+            <div class="lesson-actions">
+              <a class="yt-link" href="https://www.youtube.com/watch?v=ne-Qop8pt2M" target="_blank" rel="noopener">Åbn på YouTube ↗</a>
+              <label class="check-label"><input type="checkbox" data-check="ne-Qop8pt2M" /> Gennemført</label>
+            </div>
+          </article>
+
+          <article class="lesson-card" data-id="3sWUbI4l8u4">
+            <div>
+              <div class="lesson-badges">
+                <span class="badge badge-step">Lektion 2.3</span>
+                <span class="badge badge-time">18:16</span>
+              </div>
+              <h4 class="lesson-title-da">Den komplette grundmetode: Am–G–F–E, dæmpning og BPM-træning</h4>
+              <p class="lesson-title-es">El método más SENCILLO para tocar y cantar RUMBAS y vivir de ello</p>
+              <p class="lesson-desc">
+                Her løfter du teknikken et trin op: du skifter til den klassiske andalusiske kadence (Am – G – F – E) med et begyndervenligt greb til F, lærer at bremse og lave markeringer med venstre hånd (<em>frenar / parones</em>), tælle for med neglen i dækket (<em>capón</em>) og øve over et rumba-backingtrack fra 60 og 80 BPM op til 103 BPM.
+              </p>
+              <div class="lesson-specs">
+                <span><strong>Akkorder:</strong> Am – G – F – E (+ C)</span>
+                <span><strong>Tempo:</strong> 60 → 80 → 103 BPM</span>
+              </div>
+            </div>
+            <div class="lesson-actions">
+              <a class="yt-link" href="https://www.youtube.com/watch?v=3sWUbI4l8u4" target="_blank" rel="noopener">Åbn på YouTube ↗</a>
+              <label class="check-label"><input type="checkbox" data-check="3sWUbI4l8u4" /> Gennemført</label>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- NIVEAU 3 -->
+      <div class="level-block" data-level="3">
+        <div class="level-header">
+          <h3 class="level-title">Niveau 3 · Hold takten (Compás) og kobl sang på</h3>
+          <span class="level-goal">Mål: Højre hånd kører automatisk ved 85–105 BPM uden at løbe i tempo</span>
+        </div>
+        <div class="lesson-list">
+          <article class="lesson-card" data-id="J_YI6KphVZY">
+            <div>
+              <div class="lesson-badges">
+                <span class="badge badge-step">Lektion 3.1</span>
+                <span class="badge badge-time">20:13</span>
+              </div>
+              <h4 class="lesson-title-da">3 klassiske fejl i rumba — og sådan retter du dem</h4>
+              <p class="lesson-title-es">3 ERRORES que te impiden tocar y cantar por RUMBAS (La solución)</p>
+              <p class="lesson-desc">
+                Den største begynderfejl er at stige i tempo, så snart stemmen eller et akkordskift kommer på. José viser hvordan du låser dig fast i <em>compás</em> ved at træne mod faste rumba-rytmespor på 85, 95 og 105 BPM (eller sænke hastigheden i YouTube-afspilleren).
+              </p>
+              <div class="lesson-specs">
+                <span><strong>Fokus:</strong> Tempostabilitet og fejlretning</span>
+                <span><strong>Træningstempo:</strong> 85 / 95 / 105 BPM</span>
+              </div>
+            </div>
+            <div class="lesson-actions">
+              <a class="yt-link" href="https://www.youtube.com/watch?v=J_YI6KphVZY" target="_blank" rel="noopener">Åbn på YouTube ↗</a>
+              <label class="check-label"><input type="checkbox" data-check="J_YI6KphVZY" /> Gennemført</label>
+            </div>
+          </article>
+
+          <article class="lesson-card" data-id="CL8o2oPDu6o">
+            <div>
+              <div class="lesson-badges">
+                <span class="badge badge-step">Lektion 3.2</span>
+                <span class="badge badge-time">13:02</span>
+              </div>
+              <h4 class="lesson-title-da">Sådan koordinerer du guitar og sang i rumba</h4>
+              <p class="lesson-title-es">El truco DEFINITIVO para TOCAR Y CANTAR por RUMBAS</p>
+              <p class="lesson-desc">
+                Selv hvis dit primære mål er selve guitarspillet, giver denne lektion nøglen til at gøre højre hånd uafhængig: når du kan tale eller nynne fraserne hen over rytmen uden at tabe <em>golpe</em> og <em>chasquido</em>, sidder mønstret i muskelhukommelsen.
+              </p>
+              <div class="lesson-specs">
+                <span><strong>Fokus:</strong> Uafhængighed mellem højre hånd og melodi</span>
+                <span><strong>Kilde:</strong> Topresultat i <em>principiantes</em></span>
+              </div>
+            </div>
+            <div class="lesson-actions">
+              <a class="yt-link" href="https://www.youtube.com/watch?v=CL8o2oPDu6o" target="_blank" rel="noopener">Åbn på YouTube ↗</a>
+              <label class="check-label"><input type="checkbox" data-check="CL8o2oPDu6o" /> Gennemført</label>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- NIVEAU 4 -->
+      <div class="level-block" data-level="4">
+        <div class="level-header">
+          <h3 class="level-title">Niveau 4 · Sammenhængende medleys (Popurrís) på 4 akkorder</h3>
+          <span class="level-goal">Mål: Kæd flere rumbasange sammen i én flydende strøm uden at stoppe højre hånd</span>
+        </div>
+        <div class="lesson-list">
+          <article class="lesson-card" data-id="w-ox_O4n6aA">
+            <div>
+              <div class="lesson-badges">
+                <span class="badge badge-step">Lektion 4.1</span>
+                <span class="badge badge-time">14:22</span>
+              </div>
+              <h4 class="lesson-title-da">Dit første rumba-medley på kun 4 akkorder</h4>
+              <p class="lesson-title-es">Cómo tocar y cantar un POPURRÍ DE RUMBAS con solo 4 ACORDES</p>
+              <p class="lesson-desc">
+                I spansk rumba spiller man sjældent kun én kort sang ad gangen — man binder 3–5 omkvæd sammen i et <em>popurrí</em> over samme puls. Her lærer du overgangene mellem sangene på de fire grundakkorder.
+              </p>
+              <div class="lesson-specs">
+                <span><strong>Fokus:</strong> Flydende sangskift uden rytmebrud</span>
+                <span><strong>Akkorder:</strong> 4-akkorders rumba-runde</span>
+              </div>
+            </div>
+            <div class="lesson-actions">
+              <a class="yt-link" href="https://www.youtube.com/watch?v=w-ox_O4n6aA" target="_blank" rel="noopener">Åbn på YouTube ↗</a>
+              <label class="check-label"><input type="checkbox" data-check="w-ox_O4n6aA" /> Gennemført</label>
+            </div>
+          </article>
+
+          <article class="lesson-card" data-id="4gZ_7gWAiMs">
+            <div>
+              <div class="lesson-badges">
+                <span class="badge badge-step">Lektion 4.2</span>
+                <span class="badge badge-time">16:08</span>
+              </div>
+              <h4 class="lesson-title-da">Klassisk Los Chichos-medley</h4>
+              <p class="lesson-title-es">Cómo tocar y cantar un popurrí de Los Chichos y ganarte la vida con ello</p>
+              <p class="lesson-desc">
+                Udvider repertoiret med et sammenhængende Los Chichos-medley. God udholdenhedstræning for både højre håndled og hurtige, rene skift i venstre hånd ved fuldt live-tempo.
+              </p>
+              <div class="lesson-specs">
+                <span><strong>Fokus:</strong> Udholdenhed, dynamik og markeringer</span>
+                <span><strong>Repertoire:</strong> Los Chichos-klassikere</span>
+              </div>
+            </div>
+            <div class="lesson-actions">
+              <a class="yt-link" href="https://www.youtube.com/watch?v=4gZ_7gWAiMs" target="_blank" rel="noopener">Åbn på YouTube ↗</a>
+              <label class="check-label"><input type="checkbox" data-check="4gZ_7gWAiMs" /> Gennemført</label>
+            </div>
+          </article>
+
+          <article class="lesson-card" data-id="Bm6ZEpV8sks">
+            <div>
+              <div class="lesson-badges">
+                <span class="badge badge-step">Lektion 4.3</span>
+                <span class="badge badge-time">21:47</span>
+              </div>
+              <h4 class="lesson-title-da">Byg et helt 4-akkorders rumba-repertoire</h4>
+              <p class="lesson-title-es">Cómo tocar un REPERTORIO COMPLETO con solo 4 ACORDES</p>
+              <p class="lesson-desc">
+                Afsluttende lang lektion, hvor du ser hvordan samme fire akkorder (med brug af capo til at skifte tonehøjde og klang) bærer et helt sæt af spanske rumbasange.
+              </p>
+              <div class="lesson-specs">
+                <span><strong>Fokus:</strong> Variation med capo, dynamik og sæt-opbygning</span>
+                <span><strong>Varighed:</strong> 21:47</span>
+              </div>
+            </div>
+            <div class="lesson-actions">
+              <a class="yt-link" href="https://www.youtube.com/watch?v=Bm6ZEpV8sks" target="_blank" rel="noopener">Åbn på YouTube ↗</a>
+              <label class="check-label"><input type="checkbox" data-check="Bm6ZEpV8sks" /> Gennemført</label>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <p class="footnote">
+        <strong>Frasorteret fra søgningerne:</strong> To videoer i <em>principiantes</em>-søgningen
+        (<em>Por qué cantas bien… pero no vives de la música</em> og <em>Cantaba bien… pero nadie me contrataba</em>)
+        handler udelukkende om booking og musikkarriere uden guitarundervisning, og er derfor udeladt fra øveplanen.
+      </p>
+    </section>
+
+    <!-- 4. KORTE SHORTS-EKSEMPLER -->
+    <section id="shorts">
+      <h2>4. Korte lyd- og håndeksempler fra søgningerne (Shorts)</h2>
+      <p class="section-intro">
+        Disse fem 1-minuts klip dukkede op i kanal-søgningerne. Brug dem ikke som lektioner, men som hurtig reference for hvordan højre hånd ser ud i fuldt tempo.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Sang / Emne</th>
+              <th>Original titel</th>
+              <th>Tid</th>
+              <th>Hvad du kan aflure</th>
+              <th>Link</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Bailarás con alegría</strong></td>
+              <td>Bailarás con alegría</td>
+              <td class="mono">1:22</td>
+              <td>Sangen fra Lektion 1.1 og 2.1 spillet sammenhængende i tempo.</td>
+              <td><a href="https://www.youtube.com/shorts/fCeSWz2wfVM" target="_blank" rel="noopener">Se Short ↗</a></td>
+            </tr>
+            <tr>
+              <td><strong>Los Chichos (andre greb)</strong></td>
+              <td>Popurrí de los chichos pero con otros acordes</td>
+              <td class="mono">1:40</td>
+              <td>Hvordan et kendt medley skifter farve med alternative åbne akkordvoicings.</td>
+              <td><a href="https://www.youtube.com/shorts/hhW36Xnw4q0" target="_blank" rel="noopener">Se Short ↗</a></td>
+            </tr>
+            <tr>
+              <td><strong>Ramito de violetas</strong></td>
+              <td>Así canto y toco Ramito de violetas en mis directos</td>
+              <td class="mono">0:58</td>
+              <td>Roligere, melodisk rumba-ledsagemønster.</td>
+              <td><a href="https://www.youtube.com/shorts/30aBw5smD_g" target="_blank" rel="noopener">Se Short ↗</a></td>
+            </tr>
+            <tr>
+              <td><strong>Mi Estrella Blanca</strong></td>
+              <td>Así canto y toco Mi Estrella Blanca</td>
+              <td class="mono">1:00</td>
+              <td>Tydelig placering af <em>chasquido</em> og sangindgange.</td>
+              <td><a href="https://www.youtube.com/shorts/P5eWwQ-1Bgc" target="_blank" rel="noopener">Se Short ↗</a></td>
+            </tr>
+            <tr>
+              <td><strong>Por eso te canto</strong></td>
+              <td>Por eso te canto en 1 minuto</td>
+              <td class="mono">1:00</td>
+              <td>Kompakt eksempel på stop (<em>parones</em>) ved omkvæd.</td>
+              <td><a href="https://www.youtube.com/shorts/6o-Cw_zI_r4" target="_blank" rel="noopener">Se Short ↗</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. DAGLIG 20-MINUTTERS ØVERUTINE + TIMER -->
+    <section id="rutine">
+      <h2>5. Daglig 20-minutters øverutine</h2>
+      <p class="section-intro">
+        20 fokuserede minutter om dagen slår én lang session i weekenden, fordi rumba handler om afslappet muskelhukommelse i højre håndled.
+      </p>
+
+      <div class="routine-grid">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Blok</th>
+                <th>Tid</th>
+                <th>Øvelse</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Kun højre hånd</strong></td>
+                <td class="mono">5 min</td>
+                <td>Læg venstre hånd løst over strengene (dæmpet). Kør de 8 trin med rytmetræneren på <strong>60 BPM</strong>. Tjek at både <em>chasquido</em> og <em>golpe</em> i træet er tydelige.</td>
+              </tr>
+              <tr>
+                <td><strong>2. Akkordskift på slag 1</strong></td>
+                <td class="mono">5 min</td>
+                <td>Spil én hel runde pr. akkord på <strong>Em – D – C – B7</strong> (eller <strong>Am – G – F – E</strong>) ved <strong>60–80 BPM</strong>. Højre hånd må aldrig stoppe, selv om venstre hånd halser bagefter.</td>
+              </tr>
+              <tr>
+                <td><strong>3. Dagens videolektion</strong></td>
+                <td class="mono">10 min</td>
+                <td>Arbejd på din aktuelle lektion i listen ovenfor. Brug tandhjulet på YouTube til at sætte afspilningshastigheden ned til <strong>0.75×</strong>, når du spiller med første gang.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="timer-box">
+          <span class="stat-label">Indbygget øvetimer</span>
+          <div class="timer-display" id="timerDisplay">05:00</div>
+          <div class="timer-presets">
+            <button type="button" class="bpm-btn active" data-min="5">5 min</button>
+            <button type="button" class="bpm-btn" data-min="10">10 min</button>
+            <button type="button" class="bpm-btn" data-min="20">20 min</button>
+          </div>
+          <div class="timer-actions">
+            <button type="button" class="btn-primary" id="timerStartBtn">Start</button>
+            <button type="button" class="btn-ghost" id="timerResetBtn">Nulstil</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ORDLISTE -->
+    <section id="ordliste">
+      <h2>6. Spansk–dansk ordliste til videoerne</h2>
+      <p class="section-intro">
+        Udtryk som José de la Plaza bruger igen og igen i lektionerne.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Spansk udtryk</th>
+              <th>Betydning på guitaren</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Subo / Bajo</strong></td>
+              <td><em>Subo</em> = bevægelse opad (fra 1. mod 6. streng). <em>Bajo</em> = bevægelse nedad (fra 6. mod 1. streng).</td>
+            </tr>
+            <tr>
+              <td><strong>Pulgar / Índice / Anular</strong></td>
+              <td>Højre hånds fingre: <em>Pulgar</em> = tommelfinger, <em>Índice</em> = pegefinger, <em>Anular</em> = ringfinger.</td>
+            </tr>
+            <tr>
+              <td><strong>Chasquido (tapar)</strong></td>
+              <td>Perkussivt slap/dæmp, hvor hånden dæmper strengene så de giver et skarpt klik i stedet for en tone.</td>
+            </tr>
+            <tr>
+              <td><strong>Golpe / Tocar madera</strong></td>
+              <td>Slag i træet (dækket/slagpladen under strengene) med ring- og langfinger. På en spansk guitar uden slagplade (<em>golpeador</em>) tapper du blødt med fingerblommen for at skåne lakken.</td>
+            </tr>
+            <tr>
+              <td><strong>Cejilla</strong></td>
+              <td>Betyder både en <strong>capo</strong> (fx <em>cejilla al 4</em> = capo på 4. bånd) og en <strong>barréakkord</strong> med pegefingeren.</td>
+            </tr>
+            <tr>
+              <td><strong>Compás / El son</strong></td>
+              <td>Grundpulsen og den rytmiske cyklus (4/4 i rumba). At være <em>a compás</em> betyder at ligge fast i takten.</td>
+            </tr>
+            <tr>
+              <td><strong>Parón / Frenar</strong></td>
+              <td>Markeret stop, hvor begge hænder bremser strengene på samme slag for at skabe luft før fx et omkvæd.</td>
+            </tr>
+            <tr>
+              <td><strong>Capón</strong></td>
+              <td>Optællings-bank med knoen eller neglen på guitardækket for at sætte tempoet før første akkord.</td>
+            </tr>
+            <tr>
+              <td><strong>Popurrí</strong></td>
+              <td>Medley af flere kendte rumbasange spillet ud i ét over samme akkordrunde.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // --- 1. TEMA (LYS / MØRK) ---
+    (function initTheme() {
+      const saved = localStorage.getItem('rumba_theme');
+      if (saved === 'dark' || saved === 'light') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+      document.getElementById('themeToggle').addEventListener('click', function () {
+        const root = document.documentElement;
+        const current = root.getAttribute('data-theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const isDark = current ? current === 'dark' : prefersDark;
+        const next = isDark ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        localStorage.setItem('rumba_theme', next);
+      });
+    })();
+
+    // --- 2. SVG AKKORDDIAGRAM-GENERATOR ---
+    // frets: [6.streng E, 5.A, 4.D, 3.G, 2.B, 1.e], -1 = X, 0 = åben
+    const CHORDS_EM = [
+      { name: 'Em (Mi menor)', sub: '1. akkord i runden', frets: [0, 2, 2, 0, 0, 0], fingers: ['', '2', '3', '', '', ''], tip: 'Åben 6. streng giver dyb bund.' },
+      { name: 'D (Re mayor)', sub: '2. akkord i runden', frets: [-1, -1, 0, 2, 3, 2], fingers: ['', '', '', '1', '3', '2'], tip: 'Undgå at ramme 5. og 6. streng hårdt.' },
+      { name: 'C (Do mayor)', sub: '3. akkord i runden', frets: [-1, 3, 2, 0, 1, 0], fingers: ['', '3', '2', '', '1', ''], tip: 'Lad tommelen røre 6. streng let for at dæmpe den.' },
+      { name: 'B7 (Si7)', sub: '4. akkord (spænding)', frets: [-1, 2, 1, 2, 0, 2], fingers: ['', '2', '1', '3', '', '4'], tip: 'Giver den spanske flamenco-opløsning tilbage til Em.' }
+    ];
+
+    const CHORDS_AM = [
+      { name: 'Am (La menor)', sub: '1. akkord i runden', frets: [-1, 0, 2, 2, 1, 0], fingers: ['', '', '2', '3', '1', ''], tip: 'Klassisk rumba-hjemmetoneart.' },
+      { name: 'G (Sol mayor)', sub: '2. akkord i runden', frets: [3, 2, 0, 0, 0, 3], fingers: ['2', '1', '', '', '', '3'], tip: 'Fyldig klang over alle 6 strenge.' },
+      { name: 'Fmaj7 (Let spansk F)', sub: '3. akkord (uden barré)', frets: [-1, 3, 3, 2, 1, 0], fingers: ['', '3', '4', '2', '1', ''], tip: 'Åben 1. streng (e) klinger ægte spansk og skåner hånden.' },
+      { name: 'E (Mi mayor)', sub: '4. akkord (spænding)', frets: [0, 2, 2, 1, 0, 0], fingers: ['', '2', '3', '1', '', ''], tip: 'Samme grebsform som Am — bare flyttet én streng mod gulvet/loftet.' }
+    ];
+
+    function renderChordSVG(chord) {
+      const w = 140, h = 160;
+      const left = 22, top = 28, strGap = 19, fretGap = 26;
+      const right = left + strGap * 5;
+      const bottom = top + fretGap * 4;
+
+      let svg = `<svg class="chord-svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${chord.name}">`;
+      // Sadel (nut)
+      svg += `<line x1="${left - 1}" y1="${top}" x2="${right + 1}" y2="${top}" stroke="currentColor" stroke-width="4" />`;
+      // Bånd
+      for (let f = 1; f <= 4; f++) {
+        const y = top + f * fretGap;
+        svg += `<line x1="${left}" y1="${y}" x2="${right}" y2="${y}" stroke="var(--border)" stroke-width="1.5" />`;
+      }
+      // Strenge
+      for (let s = 0; s < 6; s++) {
+        const x = left + s * strGap;
+        svg += `<line x1="${x}" y1="${top}" x2="${x}" y2="${bottom}" stroke="var(--muted)" stroke-width="${s < 3 ? 1.6 : 1.1}" />`;
+      }
+      // Fingre og X / O
+      chord.frets.forEach((fret, s) => {
+        const x = left + s * strGap;
+        if (fret === -1) {
+          svg += `<text x="${x}" y="${top - 9}" text-anchor="middle" font-size="12" font-family="var(--font-mono)" fill="var(--muted)">×</text>`;
+        } else if (fret === 0) {
+          svg += `<circle cx="${x}" cy="${top - 13}" r="4.2" fill="none" stroke="var(--primary)" stroke-width="1.6" />`;
+        } else {
+          const y = top + (fret - 0.5) * fretGap;
+          svg += `<circle cx="${x}" cy="${y}" r="8.2" fill="var(--primary)" />`;
+          const finger = chord.fingers[s] || '';
+          if (finger) {
+            svg += `<text x="${x}" y="${y + 3.8}" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">${finger}</text>`;
+          }
+        }
+      });
+      // Strengnavne i bunden
+      const names = ['E', 'A', 'D', 'G', 'B', 'e'];
+      names.forEach((n, s) => {
+        const x = left + s * strGap;
+        svg += `<text x="${x}" y="${bottom + 16}" text-anchor="middle" font-size="11" font-family="var(--font-mono)" fill="var(--muted)">${n}</text>`;
+      });
+      svg += `</svg>`;
+      return svg;
+    }
+
+    function mountChords(list, containerId) {
+      const el = document.getElementById(containerId);
+      el.innerHTML = list.map(c => `
+        <div class="chord-card">
+          <p class="chord-title">${c.name}</p>
+          <p class="chord-sub">${c.sub}</p>
+          ${renderChordSVG(c)}
+          <p class="chord-tip">${c.tip}</p>
+        </div>
+      `).join('');
+    }
+    mountChords(CHORDS_EM, 'chordGridEm');
+    mountChords(CHORDS_AM, 'chordGridAm');
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.chord-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.chordtab).classList.add('active');
+      });
+    });
+
+    // --- 3. WEB AUDIO RUMBA-RYTMETRÆNER ---
+    let audioCtx = null;
+    let isPlaying = false;
+    let bpm = 60;
+    let currentStep = 0;
+    let stepTimer = null;
+
+    function ensureAudio() {
+      if ('audioSession' in navigator) {
+        try { navigator.audioSession.type = 'playback'; } catch (e) {}
+      }
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new Ctx();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playStepSound(stepIndex, mode) {
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+
+      if (mode === 'click') {
+        // Kun markering på fjerdels-slagene (0, 2, 4, 6) + let underdeling
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        const isDownbeat = stepIndex === 0;
+        const isQuarter = stepIndex % 2 === 0;
+        osc.frequency.setValueAtTime(isDownbeat ? 1100 : (isQuarter ? 780 : 520), now);
+        gain.gain.setValueAtTime(isDownbeat ? 0.25 : (isQuarter ? 0.14 : 0.06), now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+        osc.connect(gain).connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.05);
+        return;
+      }
+
+      // Syntetiseret Rumba-groove:
+      // 0: Pege op, 1: Chasquido, 2: Tommel ned, 3: Pege op, 4: Chasquido, 5: Tommel op, 6: Pause, 7: Golpe i træ
+      if (stepIndex === 6) {
+        // Kort pause (meget svag pulsreference)
+        return;
+      }
+
+      if (stepIndex === 7) {
+        // Golpe (slag i trædækket): dyb, kort kropstone
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(155, now);
+        osc.frequency.exponentialRampToValueAtTime(52, now + 0.08);
+        gain.gain.setValueAtTime(0.45, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+        osc.connect(gain).connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.095);
+        return;
+      }
+
+      if (stepIndex === 1 || stepIndex === 4) {
+        // Chasquido (perkussivt strengeslap med hvid støj gennem båndpasfilter)
+        const bufferSize = Math.floor(audioCtx.sampleRate * 0.055);
+        const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.28));
+        }
+        const noise = audioCtx.createBufferSource();
+        noise.buffer = buffer;
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(2100, now);
+        filter.Q.setValueAtTime(1.8, now);
+        const gain = audioCtx.createGain();
+        gain.gain.setValueAtTime(0.34, now);
+        noise.connect(filter).connect(gain).connect(audioCtx.destination);
+        noise.start(now);
+        return;
+      }
+
+      // Strøg på strenge (0, 2, 3, 5) — Em-klangfarve med forskel på tommel ned og pege op
+      const isThumbDown = stepIndex === 2;
+      const freqs = isThumbDown ? [164.8, 246.9, 329.6] : [246.9, 329.6, 493.9];
+      freqs.forEach((f, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        const startOffset = idx * 0.011;
+        osc.frequency.setValueAtTime(f, now + startOffset);
+        gain.gain.setValueAtTime(isThumbDown ? 0.14 : 0.10, now + startOffset);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + startOffset + 0.14);
+        osc.connect(gain).connect(audioCtx.destination);
+        osc.start(now + startOffset);
+        osc.stop(now + startOffset + 0.15);
+      });
+    }
+
+    function highlightStep(stepIndex) {
+      document.querySelectorAll('.beat-step').forEach((el, idx) => {
+        el.classList.toggle('is-active', idx === stepIndex);
+      });
+    }
+
+    function tickRhythm() {
+      const mode = document.getElementById('soundMode').value;
+      highlightStep(currentStep);
+      playStepSound(currentStep, mode);
+      currentStep = (currentStep + 1) % 8;
+      // Hvert trin er 1 ottendedel = (60 / bpm / 2) sekunder
+      const eighthMs = (60 / bpm / 2) * 1000;
+      stepTimer = setTimeout(tickRhythm, eighthMs);
+    }
+
+    const playBtn = document.getElementById('playRhythmBtn');
+    playBtn.addEventListener('click', () => {
+      if (isPlaying) {
+        isPlaying = false;
+        clearTimeout(stepTimer);
+        highlightStep(-1);
+        playBtn.textContent = 'Start rytmetræner';
+      } else {
+        ensureAudio();
+        isPlaying = true;
+        currentStep = 0;
+        playBtn.textContent = 'Stop rytmetræner';
+        tickRhythm();
+      }
+    });
+
+    document.querySelectorAll('#bpmPresets .bpm-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#bpmPresets .bpm-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        bpm = parseInt(btn.dataset.bpm, 10);
+      });
+    });
+
+    // --- 4. FREMDRIFT I LOCALSTORAGE & NIVEAUFILTER ---
+    const STORAGE_KEY = 'rumba_lessons_done_v1';
+    function loadDone() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      } catch (e) {
+        return {};
+      }
+    }
+    function saveDone(map) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(map));
+    }
+    function syncLessonsUI() {
+      const doneMap = loadDone();
+      const checks = document.querySelectorAll('input[data-check]');
+      let doneCount = 0;
+      checks.forEach(chk => {
+        const id = chk.dataset.check;
+        const checked = Boolean(doneMap[id]);
+        chk.checked = checked;
+        if (checked) doneCount++;
+        const card = chk.closest('.lesson-card');
+        if (card) card.classList.toggle('is-done', checked);
+      });
+      document.getElementById('progressPill').textContent = `${doneCount} / ${checks.length} gennemført`;
+    }
+
+    document.querySelectorAll('input[data-check]').forEach(chk => {
+      chk.addEventListener('change', () => {
+        const doneMap = loadDone();
+        doneMap[chk.dataset.check] = chk.checked;
+        saveDone(doneMap);
+        syncLessonsUI();
+      });
+    });
+
+    document.getElementById('resetProgressBtn').addEventListener('click', () => {
+      saveDone({});
+      syncLessonsUI();
+    });
+
+    document.querySelectorAll('#levelFilters .filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#levelFilters .filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        document.querySelectorAll('.level-block').forEach(block => {
+          block.style.display = (filter === 'all' || block.dataset.level === filter) ? 'block' : 'none';
+        });
+      });
+    });
+
+    syncLessonsUI();
+
+    // --- 5. INDBYGGET ØVETIMER ---
+    let timerSeconds = 300;
+    let selectedMinutes = 5;
+    let timerInterval = null;
+
+    function renderTimer() {
+      const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+      const s = String(timerSeconds % 60).padStart(2, '0');
+      document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+    }
+
+    document.querySelectorAll('.timer-presets .bpm-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.timer-presets .bpm-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        clearInterval(timerInterval);
+        timerInterval = null;
+        document.getElementById('timerStartBtn').textContent = 'Start';
+        selectedMinutes = parseInt(btn.dataset.min, 10);
+        timerSeconds = selectedMinutes * 60;
+        renderTimer();
+      });
+    });
+
+    document.getElementById('timerStartBtn').addEventListener('click', function () {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        this.textContent = 'Fortsæt';
+      } else {
+        if (timerSeconds <= 0) timerSeconds = selectedMinutes * 60;
+        this.textContent = 'Pause';
+        timerInterval = setInterval(() => {
+          timerSeconds--;
+          renderTimer();
+          if (timerSeconds <= 0) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            document.getElementById('timerStartBtn').textContent = 'Start';
+            ensureAudio();
+            playStepSound(0, 'click');
+          }
+        }, 1000);
+      }
+    });
+
+    document.getElementById('timerResetBtn').addEventListener('click', () => {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      document.getElementById('timerStartBtn').textContent = 'Start';
+      timerSeconds = selectedMinutes * 60;
+      renderTimer();
+    });
+  </script>
+</body>
+</html>
